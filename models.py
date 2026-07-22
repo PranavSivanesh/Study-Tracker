@@ -10,9 +10,9 @@ class Subject(Base):
     name = Column(String, unique=True, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-    sessions = relationship("Session", back_populates="subject")
+    sessions = relationship("StudySession", back_populates="subject")
 
-class Session(Base):
+class StudySession(Base):
     __tablename__ = "sessions"
 
     id = Column(Integer, primary_key=True, index=True)
